@@ -203,6 +203,7 @@ API may change between minor versions.
 - `InMemoryModelRegistry` lower-cases the name with `Locale.ROOT` when generating a model ID, so `CREDIT RISK` no longer becomes `cred-t-r-sk-...` on a Turkish-locale JVM (#370).
 
 - `TOKEN` redaction upper-cases the field type with `Locale.ROOT`, so `[TOKEN:EMAIL]` no longer becomes `[TOKEN:EMAİL]` on a Turkish-locale JVM (#369).
+- `CostCalculator` and `TokenCounter` match model names with `Locale.ROOT`, so `GPT-4o-MINI` is priced on a Turkish-locale JVM; `calculate` rejects a null `TokenUsage` and negative token counts with `IllegalArgumentException` instead of pricing them silently (#334).
 - `ResilientLlmClient` matches retryable error messages against a `Locale.ROOT` lower-cased copy, so `TIMEOUT`, `CONNECTION` and `RATE LIMIT` errors are still retried on a Turkish-locale JVM (#368).
 - `FileEvidenceOutbox.pending()`/`deadLetters()` no longer throw when an entry is delivered or dead-lettered concurrently with the listing; the vanished entry is silently skipped (#313).
 - `regulus.ai.llm.resilience.preset` is matched with `Locale.ROOT`, so `FINANCIAL` or `High-Throughput` work on a Turkish-locale JVM, and an unknown preset now logs a warning instead of silently using the default settings (#346).
